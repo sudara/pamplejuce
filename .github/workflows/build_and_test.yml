@@ -53,6 +53,11 @@ jobs:
       # Setup MSVC toolchain and developer command prompt (Windows)
       - uses: ilammy/msvc-dev-cmd@v1
 
+      # The runner's standalone LLVM can be too old for Visual Studio's STL, the clang-cl bundled with Visual Studio always matches
+      - name: Use Visual Studio's clang-cl (Windows)
+        if: runner.os == 'Windows'
+        run: echo "${VCINSTALLDIR}Tools\\Llvm\\x64\\bin" >> "$GITHUB_PATH"
+
       # Use clang on Linux (all three platforms now use Clang)
       - name: Set up Clang
         if: runner.os == 'Linux'
